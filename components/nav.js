@@ -11,7 +11,6 @@
         { label: 'Important Dates',  href: '/page/important-dates.html' },
         { label: 'Submission',       href: '/page/submission.html' },
         { label: 'Themes',           href: '/page/themes.html' },
-        { label: 'Committee', href: '/page/organisation.html' },
         { label: 'Sponsors',  href: '/page/sponsors.html' },
         {
             label: 'ATTEND',
@@ -19,6 +18,14 @@
                 { label: 'Registration', href: '/page/registration.html' },
                 { label: 'Program',      href: '/page/program.html' },
                 { label: 'Local Info',   href: '/page/venue.html' },
+            ]
+        },
+        {
+            label: 'MEMBER',
+            dropdown: [
+                { label: 'Committee', href: '/page/organisation.html' },
+                { label: 'Panelists', href: '/page/panel.html' },
+                { label: 'Key Notes Speakers', href: '/page/key-notes.html' },
             ]
         },
     ];
@@ -44,8 +51,9 @@
             var active     = dropdownHasActive(item.dropdown);
             var colorStyle = active ? ' style="color:#0D9488"' : '';
             var hoverCls   = active ? '' : ' hover:text-teal-600';
-            var ddId       = 'dd-attend';
-            var btnId      = 'btn-dd-attend';
+            var slug       = item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+            var ddId       = 'dd-' + slug;
+            var btnId      = 'btn-dd-' + slug;
 
             var subItems = item.dropdown.map(function (sub) {
                 var subActive = isActive(sub.href);
